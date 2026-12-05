@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lilac Lane | Stationery</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="notice">Browse the stationery collection</div>
+
+  <header class="site-header">
+    <a class="brand" href="#top">Lilac Lane<span>Stationery</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#collection">Shop</a>
+      <a href="#about">About</a>
+      <a href="#shop-info">Shop information</a>
+      <button type="button" id="open-basket" class="basket-button">
+        Basket (<span id="basket-count">0</span>)
+      </button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div>
+        <h1>The writing desk.</h1>
+        <p>Everyday pens and highlighters for lecture notes,
+           revision cards and the ideas you jot down between classes.</p>
+        <a class="button" href="#collection">Browse stationery ↓</a>
+      </div>
+    </section>
+
+    <section id="collection" aria-labelledby="collection-title">
+      <h2 id="collection-title">The collection</h2>
+      <div class="product-grid">
+
+        <article class="product">
+          <img src="images/bic-cristal-4.jpg"
+               alt="Pack of four BIC Cristal Original pens in assorted colours">
+          <div class="product-info">
+            <p class="detail">Ballpoint pens · Pack of 4</p>
+            <h3>BIC Cristal Original</h3>
+            <p>Four separate medium-point pens in black, blue, red and green.</p>
+            <p class="price">£1.90</p>
+            <button type="button" class="add-button" data-add="cristal">Add to basket</button>
+          </div>
+        </article>
+
+        <article class="product">
+          <img src="images/bic-four-colours.jpg"
+               alt="One BIC 4 Colours Original retractable pen">
+          <div class="product-info">
+            <p class="detail">Retractable pen · Pack of 1</p>
+            <h3>BIC 4 Colours Original</h3>
+            <p>One pen with four selectable ink colours.</p>
+            <p class="price">£3.00</p>
+            <button type="button" class="add-button" data-add="four-colours">Add to basket</button>
+          </div>
+        </article>
+
+        <article class="product">
+          <img src="images/bic-highlighters-12.jpg"
+               alt="Pack of twelve BIC Highlighter Grip pens">
+          <div class="product-info">
+            <p class="detail">Highlighters · Pack of 12</p>
+            <h3>BIC Highlighter Grip</h3>
+            <p>Six bright shades and six pastels.</p>
+            <p class="price">£3.00 <small>Clearance reference price</small></p>
+            <button type="button" class="add-button" data-add="highlighters">Add to basket</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <h2>About Lilac Lane</h2>
+      <p>Lilac Lane is a small collection of stationery for the everyday writing
+    desk. Think fine lines for lecture notes, a four-colour pen for keeping
+    subjects separate, and pastel highlighters for the passages you want
+    to find again.</p>
+    </section>
+
+    <section id="shop-info" class="shop-info">
+      <h2>Shop information</h2>
+
+      <details>
+        <summary>Contact and business details</summary>
+        <p>Project contact: 07786505689 
+        <br>Trading address: Northampton Square, London, EC1V 0HB </br>
+        </p>
+      </details>
+
+<details>
+  <summary>Orders, payments and returns</summary>
+
+  <h3>Orders &amp; shipping</h3>
+  <p><strong>Processing.</strong> All orders are processed within 1–2 business days. You will receive an email confirmation with tracking details as soon as your order ships</p>
+  <p><strong>Cancellations.</strong> You can cancel your order for a full refund at any time before it is dispatched. If it has already shipped, please follow our returns process below.</p>
+
+  <h3>Payments</h3>
+  <p><strong>Accepted Methods.</strong> We accept all major debit and credit cards (Visa, Mastercard, American Express), as well as Apple Pay, Google Pay, and PayPal.</p>
+  <p><strong>Security.</strong> All transactions are encrypted and processed securely. Payment is taken at the time of purchase.</p>
+
+  <h3>Returns &amp; refunds</h3>
+  <p><strong>Return window.</strong> The proposed policy would allow
+    returns within 30 days of delivery.</p>
+  <p><strong>Condition.</strong> For a change-of-mind return, stationery
+    should be unused and returned in its original packaging where possible.
+    Faulty or incorrect items would be handled separately.</p>
+  <p><strong>How to return.</strong> A return request would include the
+    order number and the item being returned. The customer would cover
+    return postage for a change-of-mind return. Lilac Lane would cover
+    postage for a faulty or incorrect item.</p>
+  <p><strong>Refund timing.</strong> The proposed policy would issue a
+    refund to the original payment method within 5–7 business days of
+    receiving and inspecting the return.</p>
+</details>
+
+      <details>
+        <summary>Social profiles and reviews</summary>
+        <p>Lilac Lane has no official social profile or external
+           merchant-review page for this demonstration.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>Lilac Lane Stationery</footer>
+    <dialog id="basket-dialog" aria-labelledby="basket-title">
+    <div class="basket-heading">
+      <h2 id="basket-title">Your basket</h2>
+      <button type="button" id="close-basket">Close</button>
+    </div>
+
+    <ul id="basket-items"></ul>
+    <p id="basket-total"></p>
+
+  <fieldset id="checkout-note" hidden>
+  <legend>Payment details</legend>
+  
+  <button type="button" id="fill-in-card-details">Fill in card details</button>
+
+  <p>
+    <label for="card-name">Cardholder name</label><br>
+    <input id="card-name" type="text" placeholder="Name on card" readonly>
+  </p>
+
+  <p>
+    <label for="card-number">Card number</label><br>
+    <input id="card-number" type="text" placeholder="0000 0000 0000 0000" readonly>
+  </p>
+
+  <p>
+    <label for="card-expiry">Expiry date</label><br>
+    <input id="card-expiry" type="text" placeholder="MM/YY" size="6" readonly>
+  </p>
+
+  <p>
+    <label for="card-code">Security code</label><br>
+    <input id="card-code" type="password" placeholder="CVC" size="4" readonly>
+  </p>
+
+  <p id="card-error" role="alert" hidden></p>
+</fieldset>
+
+    <button type="button" id="checkout-button" class="add-button">
+      Continue to checkout
+    </button>
+  </dialog>
+
+  <p id="basket-message" class="basket-message" role="status"></p>
+  <script src="script.js"></script>
+</body>
+</html>

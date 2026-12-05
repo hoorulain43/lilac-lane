@@ -1,0 +1,199 @@
+:root {
+  --paper: #faf8f4;
+  --ink: #302836;
+  --muted: #665d69;
+  --lilac: #e6daf1;
+  --line: #dcd5da;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.55 system-ui, sans-serif;
+}
+
+.site-header, main, footer {
+  width: min(1100px, 90%);
+  margin-inline: auto;
+}
+
+.notice {
+  padding: 7px 16px;
+  background: var(--ink);
+  color: white;
+  text-align: center;
+  font-size: 13px;
+}
+
+.site-header, nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.site-header {
+  justify-content: space-between;
+  padding-block: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+a { color: inherit; }
+nav a, .brand, .button { text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+
+.brand, h1, h2, h3 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+}
+
+.brand { font-size: 29px; line-height: 1; }
+.brand span {
+  display: block;
+  margin-top: 5px;
+  font: 11px system-ui, sans-serif;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+.hero {
+  margin-block: 24px 40px;
+  padding: clamp(32px, 7vw, 80px);
+  background: var(--lilac);
+  border-radius: 12px;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(46px, 8vw, 88px);
+  line-height: 1;
+  letter-spacing: -.055em;
+}
+
+.hero p { max-width: 49ch; margin: 18px 0 24px; }
+.button {
+  display: inline-block;
+  padding: 11px 18px;
+  border-radius: 5px;
+  background: var(--ink);
+  color: white;
+}
+
+h2 { margin: 0 0 18px; font-size: 34px; }
+h3 { margin: 5px 0; font-size: 24px; line-height: 1.2; }
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.product {
+  overflow: hidden;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.product img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  padding: 16px;
+  background: #f2eef3;
+}
+
+.product-info { padding: 18px; }
+.product-info p { margin: 8px 0; }
+.detail, small { color: var(--muted); font-size: 13px; }
+.price { font-size: 21px; font-weight: 650; }
+.price small { display: block; font-weight: 400; }
+
+.about, .shop-info { margin-top: 44px; }
+.about p { max-width: 68ch; }
+details { padding: 14px 0; border-top: 1px solid var(--line); }
+summary { cursor: pointer; font-weight: 600; }
+details p { max-width: 68ch; }
+
+footer {
+  margin-top: 40px;
+  padding: 20px 0;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+@media (max-width: 720px) {
+  .product-grid { grid-template-columns: 1fr; }
+  .site-header { align-items: flex-start; flex-direction: column; gap: 16px; }
+  nav { flex-wrap: wrap; gap: 14px; font-size: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+.add-button, .basket-button, #basket-dialog button {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid var(--ink);
+  border-radius: 6px;
+  padding: 9px 15px;
+}
+
+.add-button {
+  background: var(--ink);
+  color: white;
+}
+
+.product .add-button {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.basket-button, #close-basket, #basket-items button {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+#basket-dialog {
+  width: min(460px, 90vw);
+  padding: 24px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+#basket-dialog::backdrop { background: rgb(48 40 54 / 45%); }
+
+.basket-heading, #basket-items li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.basket-heading h2 { margin: 0; }
+#basket-items { padding: 0; list-style: none; }
+#basket-items li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+#basket-total { font-weight: 650; }
+#checkout-button:disabled { opacity: .45; cursor: default; }
+
+.basket-message:not(:empty) {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 90vw;
+  margin: 0;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: white;
+  pointer-events: none;
+}
